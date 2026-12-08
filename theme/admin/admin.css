@@ -51,6 +51,25 @@ a { color: var(--primary); }
 code, .lmd-mono { font-family: var(--mono); font-size: .9em; }
 .lmd-muted { color: var(--muted-fg); }
 
+/* Scrollbars: thin rounded thumb tinted with the brand colour, as in the reader
+ * theme. scrollbar-width/scrollbar-color switch off ::-webkit-scrollbar in
+ * Chromium, so they are for Firefox only. Touch screens keep their own bars. */
+:root { --scroll-thumb: color-mix(in srgb, var(--primary) 38%, var(--border-strong)); }
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  html::-webkit-scrollbar-track, html::-webkit-scrollbar-corner { background: var(--bg); }
+  ::-webkit-scrollbar-button { display: none; }
+  ::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 99px; background: var(--scroll-thumb) padding-box; }
+  ::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { border-width: 2px; background-color: var(--primary); }
+}
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+  html { scrollbar-color: var(--scroll-thumb) var(--bg); }
+}
+/* Bars hidden on purpose (scrollbar-width: none on the element itself). */
+.lmd-nav::-webkit-scrollbar { display: none; }
+
 @keyframes lmd-rise { from { opacity: 0; transform: translateY(8px); } }
 @keyframes lmd-fade { from { opacity: 0; } }
 @keyframes lmd-pop { 0% { transform: scale(.9); opacity: 0; } 70% { transform: scale(1.03); } 100% { transform: scale(1); opacity: 1; } }

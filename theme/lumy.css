@@ -110,6 +110,27 @@ a { color: inherit; }
 img { max-width: 100%; height: auto; }
 :focus-visible { outline: 2px solid var(--lm-primary); outline-offset: 2px; border-radius: 6px; }
 ::selection { background: color-mix(in srgb, var(--lm-primary) 24%, transparent); }
+
+/* Scrollbars: a thin rounded thumb tinted with the brand colour, on a
+ * transparent track. Chromium drops ::-webkit-scrollbar styling as soon as
+ * scrollbar-width or scrollbar-color is set, so those two are for Firefox only.
+ * Touch screens keep their own overlay bars. */
+:root { --lm-scroll-thumb: color-mix(in srgb, var(--lm-primary) 38%, var(--lm-border-strong)); --lm-scroll-thumb-hover: var(--lm-primary); }
+.lm-lightbox { --lm-scroll-thumb: rgb(255 255 255 / .32); --lm-scroll-thumb-hover: rgb(255 255 255 / .62); }
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  html::-webkit-scrollbar-track, html::-webkit-scrollbar-corner { background: var(--lm-bg); }
+  ::-webkit-scrollbar-button { display: none; }
+  ::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 99px; background: var(--lm-scroll-thumb) padding-box; }
+  ::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { border-width: 2px; background-color: var(--lm-scroll-thumb-hover); }
+}
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: var(--lm-scroll-thumb) transparent; }
+  html { scrollbar-color: var(--lm-scroll-thumb) var(--lm-bg); }
+}
+/* Bars hidden on purpose (scrollbar-width: none on the element itself). */
+.lm-tablist::-webkit-scrollbar { display: none; }
 .lm-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .lm-i { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .lm-grow { flex: 1; }
